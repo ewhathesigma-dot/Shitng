@@ -32,9 +32,15 @@ enum GridMapSceneBuilder {
         addTestZones(to: scene)
         addScenery(to: scene)
 
-        let car = GridAssetLoader.loadGLB(named: "bmw_m4_competition_2021") ?? makeFallbackCar()
+        let car: SCNNode
+        if let importedCar = GridAssetLoader.loadGLB(named: "bmw_m4_competition_2021") {
+            importedCar.scale = SCNVector3(0.01, 0.01, 0.01)
+            car = importedCar
+        } else {
+            // The procedural fallback is already authored in meters; do not shrink it like a GLB in centimeters.
+            car = makeFallbackCar()
+        }
         car.name = "BMW_M4_Visual"
-        car.scale = SCNVector3(0.01, 0.01, 0.01)
         car.position = SCNVector3(0, 3, 0)
         scene.rootNode.addChildNode(car)
         coordinator.carVisualNode = car
