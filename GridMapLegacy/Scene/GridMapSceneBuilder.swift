@@ -180,7 +180,8 @@ enum GridMapSceneBuilder {
                                 at position: SCNVector3, angle: Float, scene: SCNScene) {
         let ramp = SCNNode(geometry: SCNBox(width: width, height: 0.45, length: length, chamferRadius: 0.08))
         ramp.name = name
-        ramp.position = position
+        let safeCenterY = 0.305 + Float(length) * 0.5 * abs(sin(angle))
+        ramp.position = SCNVector3(position.x, max(Float(position.y), safeCenterY), position.z)
         ramp.eulerAngles.x = angle
         ramp.geometry?.firstMaterial = GridMaterials.concrete()
         ramp.physicsBody = SCNPhysicsBody.static()
