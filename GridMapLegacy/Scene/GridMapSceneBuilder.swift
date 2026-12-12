@@ -34,7 +34,7 @@ enum GridMapSceneBuilder {
 
         let car: SCNNode
         if let importedCar = GridAssetLoader.loadGLB(named: "bmw_m4_competition_2021") {
-            importedCar.scale = SCNVector3(0.01, 0.01, 0.01)
+            // GridAssetLoader normalizes the GLB to real-world meter scale.
             car = importedCar
         } else {
             // The procedural fallback is already authored in meters; do not shrink it like a GLB in centimeters.
