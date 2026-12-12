@@ -1,3 +1,4 @@
+# Build runs automatically when this feature branch receives a push.
 name: Build iOS IPA
 
 on:
