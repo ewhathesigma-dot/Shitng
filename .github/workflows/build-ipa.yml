@@ -26,6 +26,15 @@ jobs:
           xcode-select -p
           xcodebuild -version
 
+      - name: Download BMW M4 GLB model
+        run: |
+          mkdir -p GridMapLegacy/Assets/Models
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/coopercodes/bmwGLB/main/bmw_m4_competition_m_package.glb" \
+            --output GridMapLegacy/Assets/Models/bmw_m4_competition_2021.glb
+          test -s GridMapLegacy/Assets/Models/bmw_m4_competition_2021.glb
+          file GridMapLegacy/Assets/Models/bmw_m4_competition_2021.glb
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -46,6 +55,12 @@ jobs:
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Verify BMW model is bundled
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Shitng.app"
+          find "$APP_PATH" -iname '*bmw*m4*.glb' -print
+          test -n "$(find "$APP_PATH" -iname '*bmw*m4*.glb' -print -quit)"
 
       - name: Package unsigned IPA
         run: |
