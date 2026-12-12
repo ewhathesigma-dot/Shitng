@@ -1,5 +1,6 @@
 import SwiftUI
 import SceneKit
+import simd
 
 struct GridMapSceneView: UIViewRepresentable {
     @ObservedObject var model: GridMapViewModel
