@@ -38,7 +38,7 @@ enum GridMapSceneBuilder {
             car = importedCar
         } else {
             // The procedural fallback is already authored in meters; do not shrink it like a GLB in centimeters.
-            car = makeFallbackCar()
+            car = BMWModelBuilder.makeBMWNode()
         }
         car.name = "BMW_M4_Visual"
         car.position = SCNVector3(0, 3, 0)
