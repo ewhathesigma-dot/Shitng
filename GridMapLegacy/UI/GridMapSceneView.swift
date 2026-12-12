@@ -35,6 +35,11 @@ final class GridMapViewModel: ObservableObject {
     @Published var showDebug = false
     @Published var cameraEnabled = true
     @Published var highQuality = true
+    @Published var steerLeft = false
+    @Published var steerRight = false
+    @Published var throttle = false
+    @Published var brake = false
+    @Published var handbrake = false
     @Published var resetRequested = false
     @Published var impulseRequested = false
 
