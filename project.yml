@@ -1,0 +1,31 @@
+name: Shitng
+options:
+  bundleIdPrefix: com.ewhathesigma
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  GLTFSceneKit:
+    url: https://github.com/magicien/GLTFSceneKit
+    branch: master
+targets:
+  Shitng:
+    type: application
+    platform: iOS
+    sources:
+      - path: GridMapLegacy
+    dependencies:
+      - package: GLTFSceneKit
+        product: GLTFSceneKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ewhathesigma.shitng
+        PRODUCT_NAME: Shitng
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
