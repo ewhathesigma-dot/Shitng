@@ -273,11 +273,8 @@ extension NodeBeamSuspensionSolver {
                 chassisPosition.z
             )
 
-            let wheelGeometry = SCNCylinder(radius: CGFloat(wheelRadius), height: 0.28)
-            wheelGeometry.firstMaterial = GridMaterials.rubber()
-            let wheelNode = SCNNode(geometry: wheelGeometry)
+            let wheelNode = BMWModelBuilder.makeDetailedWheelNode(radius: wheelRadius, width: 0.28)
             wheelNode.name = "WheelHub_\(chassisIndex)"
-            wheelNode.eulerAngles = SCNVector3(0, 0, Float.pi / 2)
             rootNode.addChildNode(wheelNode)
 
             let wheelIndex = solver.nodes.count
