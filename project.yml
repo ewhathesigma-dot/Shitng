@@ -14,6 +14,8 @@ targets:
     platform: iOS
     sources:
       - path: GridMapLegacy
+    resources:
+      - path: GridMapLegacy/Assets/Models
     dependencies:
       - package: GLTFSceneKit
         product: GLTFSceneKit
