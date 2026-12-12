@@ -12,20 +12,30 @@ struct ShitngApp: App {
 struct ContentView: View {
     @StateObject private var model = GridMapViewModel()
 
+    private var followCameraBinding: Binding<Bool> {
+        Binding(
+            get: { !model.cameraEnabled },
+            set: { model.cameraEnabled = !$0 }
+        )
+    }
+
     var body: some View {
-        ZStack(alignment: .top) {
-            GridMapSceneView(model: model).ignoresSafeArea()
-            HStack(spacing: 10) {
-                Button("Reset") { model.reset() }
-                Button("Impulse") { model.impulse() }
-                Toggle("Debug", isOn: $model.showDebug).fixedSize()
-                Toggle("Camera", isOn: $model.cameraEnabled).fixedSize()
-                Toggle("High quality", isOn: $model.highQuality).fixedSize()
-            }
-            .buttonStyle(.borderedProminent)
-            .padding(12)
-            .background(.ultraThinMaterial, in: Capsule())
-            .padding(.top, 8)
+        ZStack {
+            GridMapSceneView(model: model)
+                .ignoresSafeArea()
+
+            DrivingHUDView(
+                showDebug: $model.showDebug,
+                followCamera: followCameraBinding,
+                highQuality: $model.highQuality,
+                steerLeft: $model.steerLeft,
+                steerRight: $model.steerRight,
+                throttle: $model.throttle,
+                brake: $model.brake,
+                handbrake: $model.handbrake,
+                onReset: { model.reset() },
+                onImpulse: { model.impulse() }
+            )
         }
         .preferredColorScheme(.dark)
     }
